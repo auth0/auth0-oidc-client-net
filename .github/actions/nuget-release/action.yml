@@ -1,7 +1,5 @@
 name: Create NuGet and GitHub Release
 
-
-### TODO: Replace instances of './.github/actions/' w/ `auth0/dx-sdk-actions` and append `@latest` after the common `dx-sdk-actions` repo is made public.
 ### DO NOT replace nuget-publish, but keep the local version as it is slightly different as opposed to the one in auth0/dx-sdk-actions to support the mono repository structure.
 
 inputs:
@@ -25,19 +23,19 @@ runs:
   steps:
     # Get the version from the branch name
     - id: get_version
-      uses: ./.github/actions/get-version
+      uses: auth0/sdk-actions/common/get-version@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
       with:
         working-directory: ${{ inputs.project-path }}
 
     # Get the prerelease flag from the branch name
     - id: get_prerelease
-      uses: ./.github/actions/get-prerelease
+      uses: auth0/sdk-actions/common/get-prerelease@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
       with:
         version: ${{ steps.get_version.outputs.version }}
 
     # Get the release notes
     - id: get_release_notes
-      uses: ./.github/actions/get-release-notes
+      uses: auth0/sdk-actions/common/get-release-notes@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
       with:
         token: ${{ inputs.github-token }}
         version: ${{ inputs.tag-prefix }}${{ steps.get_version.outputs.version }}
@@ -46,7 +44,7 @@ runs:
 
     # Check if the tag already exists
     - id: tag_exists
-      uses: ./.github/actions/tag-exists
+      uses: auth0/sdk-actions/common/tag-exists@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
       with:
         tag: ${{ inputs.tag-prefix }}${{ steps.get_version.outputs.version }}
         token: ${{ inputs.github-token }}
@@ -62,7 +60,7 @@ runs:
         nuspec-file: ${{ inputs.nuspec-file }}
 
     # Create a release for the tag
-    - uses: ./.github/actions/release-create
+    - uses: auth0/sdk-actions/common/release-create@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
       if: steps.tag_exists.outputs.exists == 'false'
       with:
         token: ${{ inputs.github-token }}
