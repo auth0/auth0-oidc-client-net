@@ -37,7 +37,7 @@ test/Auth0.OidcClient.Core.UnitTests/
 - Use typed exceptions following the project's error hierarchy (`IdTokenValidationException` for token errors)
 - Update `README.md` in the same PR when changing the public API, configuration options, or supported platforms
 - When adding a **new outbound request path to Auth0** (login, logout, userinfo, refresh, etc.): route it through the existing `AppendTelemetry()` method in `Auth0ClientBase.cs` so it carries the `auth0Client` parameter — preserve the `Auth0ClientOptions.EnableTelemetry` opt-out
-- Keep the version number in `Auth0.OidcClient.Core.csproj` (`<Version>`) in sync with the corresponding `nuget/Auth0.OidcClient.Core.nuspec`
+- `Auth0.OidcClient.Core.csproj` reads its `<Version>` from the `.version` file in this folder (this is also the version telemetry reports); keep `.version` in sync with `nuget/Auth0.OidcClient.Core.nuspec` and do not hardcode a version in the `.csproj`
 - Maintain the existing minimum .NET framework support (`netstandard2.0` for Core)
 
 ### ⚠️ Ask First
@@ -57,7 +57,7 @@ test/Auth0.OidcClient.Core.UnitTests/
 - Remove or skip failing tests without fixing the underlying issue
 - Modify `obj/`, `bin/` build output by hand
 - Break backward compatibility without explicit approval (see Ask First)
-- Hand-edit `nuget/*.nuspec` version numbers without also updating the corresponding `*.csproj`
+- Hand-edit `nuget/*.nuspec` version numbers without also updating the corresponding `.version` file (Core) or `*.csproj`
 
 ---
 

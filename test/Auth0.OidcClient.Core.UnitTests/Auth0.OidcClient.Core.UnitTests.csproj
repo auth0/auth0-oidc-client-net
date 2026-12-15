@@ -21,6 +21,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Remove="Moq" />
+    <None Include="..\..\src\Auth0.OidcClient.Core\.version" Link="Auth0.OidcClient.Core.version">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Data\mockJsonWebKeySet.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

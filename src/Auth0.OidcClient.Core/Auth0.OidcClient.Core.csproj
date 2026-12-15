@@ -2,9 +2,10 @@
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0</TargetFrameworks>
     <RootNamespace>Auth0.OidcClient</RootNamespace>
-    <AssemblyVersion>4.0.1</AssemblyVersion>
-    <FileVersion>4.0.1</FileVersion>
-    <Version>4.0.1</Version>
+    <!-- The version is read from the .version file, the same file the release process bumps and publishes from, so that the assembly (and the version in the telemetry) can't drift from the package version. -->
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory).version').Trim())</Version>
+    <AssemblyVersion>$(Version.Split('-')[0])</AssemblyVersion>
+    <FileVersion>$(Version.Split('-')[0])</FileVersion>
     <Configurations>Release;Debug</Configurations>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
