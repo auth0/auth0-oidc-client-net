@@ -193,7 +193,7 @@ namespace Auth0.OidcClient
         private string CreateAgentString(string platformName)
         {
             var sdkVersion = typeof(Auth0ClientBase).GetTypeInfo().Assembly.GetName().Version;
-            var agentJson = $"{{\"name\":\"oidc-net\",\"version\":\"{sdkVersion.Major}.{sdkVersion.Minor}.{sdkVersion.Revision}\",\"env\":{{\"platform\":\"{platformName}\"}}}}";
+            var agentJson = $"{{\"name\":\"oidc-net\",\"version\":\"{sdkVersion.Major}.{sdkVersion.Minor}.{sdkVersion.Build}\",\"env\":{{\"platform\":\"{platformName}\"}}}}";
             return Convert.ToBase64String(Encoding.UTF8.GetBytes(agentJson));
         }
 
