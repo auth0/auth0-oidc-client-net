@@ -13,7 +13,9 @@ updates:
       - "nuget"
 
   - package-ecosystem: "github-actions"
-    directory: "/"
+    directories:
+      - "/"
+      - "/.github/actions/*"
     schedule:
       interval: "daily"
     open-pull-requests-limit: 5
@@ -23,3 +25,7 @@ updates:
     labels:
       - "dependencies"
       - "github-actions"
+    groups:
+      sdk-actions:
+        patterns:
+          - "auth0/sdk-actions*"
