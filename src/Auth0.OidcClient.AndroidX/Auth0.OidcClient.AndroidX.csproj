@@ -31,6 +31,7 @@
     <Compile Include="..\Auth0.OidcClient.Android\Auth0ClientActivity.cs" />
     <Compile Include="..\Auth0.OidcClient.Android\AutoSelectBrowser.cs" />
     <Compile Include="..\Auth0.OidcClient.Android\ChromeCustomTabsBrowser.cs" />
+    <Compile Include="SdkVersion.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Auth0.OidcClient.Core\Auth0.OidcClient.Core.csproj">

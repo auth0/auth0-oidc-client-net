@@ -13,7 +13,7 @@ namespace Auth0.OidcClient
         /// </summary>
         /// <param name="options">The <see cref="Auth0ClientOptions"/> specifying the configuration for the Auth0 OIDC Client.</param>
         public Auth0Client(Auth0ClientOptions options)
-            : base(options, "xamarin-ios")
+            : base(options, "xamarin-ios", SdkVersion.Current)
         {
             options.Browser = options.Browser ?? new AutoSelectBrowser();
             var callbackUrl = $"{MainBundle.BundleIdentifier}://{options.Domain}/ios/{MainBundle.BundleIdentifier}/callback";

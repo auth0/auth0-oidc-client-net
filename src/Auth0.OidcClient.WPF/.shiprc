@@ -1,7 +1,8 @@
 {
   "packageLabel": "wpf",
   "files": {
-    ".version": []
+    ".version": [],
+    "SdkVersion.cs": []
   },
   "prFilters": [
     {

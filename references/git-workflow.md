@@ -6,6 +6,12 @@
 - `fix/<description>` — bug fixes
 - `feat/<description>` — new features
 
+## Versioning
+
+Each releasable package (Core, Android, AndroidX, iOS, WPF, WinForms, UWP, MAUI) keeps its version in three places that must stay equal: `.version` (bumped by ship), `SdkVersion.cs` (rewritten by ship via the package's `.shiprc`; never hand-edit) and the `<version>` in `nuget/Auth0.OidcClient.<Name>.nuspec` (edited by hand in the release PR together with the release notes). The csproj `<Version>`/`<AssemblyVersion>` is not the version source. `VersionSyncTests` in `test/Auth0.OidcClient.Core.UnitTests` fails CI if they disagree.
+
+If a platform package's release starts using the new `Auth0ClientBase` constructor overload, raise its nuspec `Auth0.OidcClient.Core` dependency by hand in that release PR to the first Core release containing it, and release Core before or with the platform packages. See `src/Auth0.OidcClient.Core/references/pitfalls.md` (#3).
+
 ## Commit Messages
 
 No enforced commit convention is detected. Keep messages short and descriptive. Reference issue numbers where applicable.

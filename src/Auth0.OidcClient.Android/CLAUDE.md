@@ -16,7 +16,9 @@ src/Auth0.OidcClient.Android/
 ### ✅ Always Do
 
 - Make surgical changes — touch only what the request requires
-- Keep `<Version>` in the `.csproj` in sync with `nuget/Auth0.OidcClient.Android.nuspec`
+- Keep `.version`, `SdkVersion.cs` and the `<version>` in `nuget/Auth0.OidcClient.Android.nuspec` equal — ship updates `.version` and `SdkVersion.cs` on release (never hand-edit `SdkVersion.cs`); the nuspec is edited by hand in the release PR (`VersionSyncTests` fails CI on a mismatch)
+- `Auth0Client` passes `SdkVersion.Current` to the `Auth0ClientBase` constructor so telemetry reports this package's version; raise the nuspec's `Auth0.OidcClient.Core` dependency by hand in the release PR to the first Core release that has that constructor overload
+- `Auth0Client.cs` (and other sources) here are also compiled into `Auth0.OidcClient.AndroidX`, which links them from this directory; each package has its OWN `SdkVersion.cs` — AndroidX must never link this one
 - Update `README.md` if changing anything visible to consumers
 
 ### ⚠️ Ask First

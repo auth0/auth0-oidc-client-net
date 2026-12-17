@@ -24,7 +24,7 @@ namespace Auth0.OidcClient
         /// DataScheme must be lower-case or Android will not receive the callbacks.
         /// </remarks>
         public Auth0Client(Auth0ClientOptions options)
-            : base(options, "xamarin-android")
+            : base(options, "xamarin-android", SdkVersion.Current)
         {
             options.Browser = options.Browser ?? new AutoSelectBrowser();
 
@@ -50,7 +50,7 @@ namespace Auth0.OidcClient
         /// will not listen to callbacks.
         /// </remarks>
         public Auth0Client(Auth0ClientOptions options, Activity activity)
-            : base(options, "xamarin-android")
+            : base(options, "xamarin-android", SdkVersion.Current)
         {
             options.Browser = options.Browser ?? new AutoSelectBrowser(activity);
 
