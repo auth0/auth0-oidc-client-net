@@ -40,6 +40,7 @@
     <Compile Include="AutoSelectBrowser.cs" />
     <Compile Include="ChromeCustomTabsBrowser.cs" />
     <Compile Include="SystemBrowser.cs" />
+    <Compile Include="SdkVersion.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Auth0.OidcClient.Core\Auth0.OidcClient.Core.csproj">

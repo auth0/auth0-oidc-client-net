@@ -16,7 +16,7 @@ Each releasable package has three version sources that must stay equal:
 - `SdkVersion.cs` (`internal static class SdkVersion { public const string Current = "x.y.z"; }`) in the package directory — listed in the package's `.shiprc` (`"SdkVersion.cs": []`), so ship rewrites it together with `.version`. This is the version reported in telemetry (the `auth0Client` parameter built in `Auth0ClientBase`). Never hand-edit it.
 - `<version>` in `nuget/Auth0.OidcClient.<Name>.nuspec` — edited by hand in the release PR, together with the release notes.
 
-The csproj `<Version>`/`<AssemblyVersion>` is not a version source and is not used for telemetry. `VersionSyncTests` in `test/Auth0.OidcClient.Core.UnitTests` fails CI if `.version`, `SdkVersion.cs`, the nuspec version or the `.shiprc` wiring disagree.
+The csproj `<Version>`/`<AssemblyVersion>` is not a version source and is not used for telemetry. `VersionSyncTests` in `test/Auth0.OidcClient.Core.UnitTests` fails CI if `.version`, `SdkVersion.cs`, the nuspec version or the `.shiprc` wiring disagree, if a package has no `SdkVersion.cs`, or if a platform `Auth0Client` has a `base(...)` call that does not pass `SdkVersion.Current` (the 2-argument constructor still compiles, so such a call would silently report Core's version). Add a new package to the package lists in that test.
 
 Related gotchas:
 

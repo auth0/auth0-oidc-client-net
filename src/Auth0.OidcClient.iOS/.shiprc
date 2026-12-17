@@ -1,7 +1,8 @@
 {
   "packageLabel": "ios",
   "files": {
-    ".version": []
+    ".version": [],
+    "SdkVersion.cs": []
   },
   "prFilters": [
     {

@@ -1,7 +1,8 @@
 {
   "packageLabel": "maui",
   "files": {
-    ".version": []
+    ".version": [],
+    "SdkVersion.cs": []
   },
   "prFilters": [
     {

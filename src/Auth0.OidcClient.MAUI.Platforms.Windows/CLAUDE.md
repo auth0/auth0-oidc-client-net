@@ -20,7 +20,7 @@ test/Auth0.OidcClient.MAUI.Platforms.Windows.UnitTests/
 - PascalCase for public types/members; `_camelCase` for private fields
 - Update `README.md` in the same PR when changing the public API
 - When adding a new outbound Auth0 request path: route through `AppendTelemetry()` in `Auth0ClientBase`
-- Keep `<Version>` in the `.csproj` in sync with the corresponding `.nuspec`
+- Do not give this project its own version: it ships inside `Auth0.OidcClient.MAUI` (packed by `nuget/Auth0.OidcClient.MAUI.nuspec`) and has no nuspec, `.version` or `SdkVersion.cs` of its own — the version is the MAUI package's (`.version`, `SdkVersion.cs` and the nuspec `<version>` must stay equal there)
 
 ### ⚠️ Ask First
 

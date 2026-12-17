@@ -33,6 +33,7 @@
     <Compile Include="ASWebAuthenticationSessionOptions.cs" />
     <Compile Include="SFAuthenticationSessionBrowser.cs" />
     <Compile Include="SFSafariViewControllerBrowser.cs" />
+    <Compile Include="SdkVersion.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Auth0.OidcClient.Core\Auth0.OidcClient.Core.csproj">

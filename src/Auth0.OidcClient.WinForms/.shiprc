@@ -1,7 +1,8 @@
 {
   "packageLabel": "winforms",
   "files": {
-    ".version": []
+    ".version": [],
+    "SdkVersion.cs": []
   },
   "prFilters": [
     {

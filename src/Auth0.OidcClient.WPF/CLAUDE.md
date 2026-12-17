@@ -20,7 +20,8 @@ test/WPF/
 - PascalCase for public types/members; `_camelCase` for private fields
 - Update `README.md` in the same PR when changing public API or configuration
 - When adding a new outbound Auth0 request path: route through `AppendTelemetry()` in `Auth0ClientBase`
-- Keep `<Version>` in the `.csproj` in sync with `nuget/Auth0.OidcClient.WPF.nuspec`
+- Keep `.version`, `SdkVersion.cs` and the `<version>` in `nuget/Auth0.OidcClient.WPF.nuspec` equal — ship updates `.version` and `SdkVersion.cs` on release (never hand-edit `SdkVersion.cs`); the nuspec is edited by hand in the release PR (`VersionSyncTests` fails CI on a mismatch)
+- `Auth0Client` passes `SdkVersion.Current` to the `Auth0ClientBase` constructor so telemetry reports this package's version; raise the nuspec's `Auth0.OidcClient.Core` dependency by hand in the release PR to the first Core release that has that constructor overload
 
 ### ⚠️ Ask First
 

@@ -1,7 +1,8 @@
 {
   "packageLabel": "androidx",
   "files": {
-    ".version": []
+    ".version": [],
+    "SdkVersion.cs": []
   },
   "prFilters": [
     {
