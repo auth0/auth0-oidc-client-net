@@ -8,6 +8,7 @@ src/Auth0.OidcClient.Core/
 ├── Auth0ClientOptions.cs       # Configuration options (Domain, ClientId, Scope, EnableTelemetry, …)
 ├── IAuth0Client.cs             # Public interface
 ├── AssemblyInfo.cs             # Strong-name key reference
+├── SdkVersion.cs               # internal SdkVersion.Current — version reported in telemetry; rewritten by ship on release
 ├── Tokens/
 │   ├── IdTokenValidator.cs     # Validates ID token against IdTokenRequirements
 │   ├── IdTokenRequirements.cs  # Expected issuer, audience, nonce, org, max_age
@@ -37,7 +38,9 @@ test/Auth0.OidcClient.Core.UnitTests/
 - Use typed exceptions following the project's error hierarchy (`IdTokenValidationException` for token errors)
 - Update `README.md` in the same PR when changing the public API, configuration options, or supported platforms
 - When adding a **new outbound request path to Auth0** (login, logout, userinfo, refresh, etc.): route it through the existing `AppendTelemetry()` method in `Auth0ClientBase.cs` so it carries the `auth0Client` parameter — preserve the `Auth0ClientOptions.EnableTelemetry` opt-out
-- Keep the version number in `Auth0.OidcClient.Core.csproj` (`<Version>`) in sync with the corresponding `nuget/Auth0.OidcClient.Core.nuspec`
+- Keep `.version`, `SdkVersion.cs` and the `<version>` in `nuget/Auth0.OidcClient.Core.nuspec` equal. ship bumps `.version` and rewrites `SdkVersion.cs` on release (never hand-edit `SdkVersion.cs`); the nuspec `<version>` is edited by hand in the release PR. `VersionSyncTests` in `test/Auth0.OidcClient.Core.UnitTests` fails CI if they disagree. The csproj `<Version>`/`<AssemblyVersion>` is not the version source and is not used for telemetry
+- When adding a **new platform package**: add `SdkVersion.cs` (`internal static class SdkVersion { public const string Current = "x.y.z"; }`), list it in the package's `.shiprc` (`"SdkVersion.cs": []`), and have its `Auth0Client` pass `SdkVersion.Current` to the `Auth0ClientBase(options, platformName, platformVersion)` constructor so telemetry reports that package's own version (the 2-argument constructor remains and reports Core's version)
+- When a platform package starts using the 3-argument `Auth0ClientBase` constructor, raise its nuspec `Auth0.OidcClient.Core` dependency by hand (in that package's release PR) to the first Core release that contains it — otherwise an older Core throws `MissingMethodException`. Release Core before or together with the platform packages
 - Maintain the existing minimum .NET framework support (`netstandard2.0` for Core)
 
 ### ⚠️ Ask First
@@ -57,7 +60,7 @@ test/Auth0.OidcClient.Core.UnitTests/
 - Remove or skip failing tests without fixing the underlying issue
 - Modify `obj/`, `bin/` build output by hand
 - Break backward compatibility without explicit approval (see Ask First)
-- Hand-edit `nuget/*.nuspec` version numbers without also updating the corresponding `*.csproj`
+- Hand-edit `SdkVersion.cs` (ship rewrites it together with `.version`), or change a `nuget/*.nuspec` `<version>` without it matching the package's `.version`
 
 ---
 

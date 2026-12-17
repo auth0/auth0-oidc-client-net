@@ -8,9 +8,20 @@ The solution includes Android, iOS, and MAUI projects that require mobile worklo
 
 Use `nuget restore Auth0.OidcClient.All.sln` (the legacy NuGet CLI), not `dotnet restore`, before calling `msbuild`. The solution uses `packages.config`-style restore for some legacy projects; `dotnet restore` does not handle these.
 
-## 3. Version number in two places
+## 3. Version number in three places
 
-Each package has `<Version>` in its `*.csproj` and a matching `<version>` in its `nuget/*.nuspec`. The release workflow reads from the nuspec; both must stay in sync. Updating one without the other causes a version mismatch on the published NuGet package.
+Each releasable package has three version sources that must stay equal:
+
+- `.version` in the package directory — bumped by ship (the release tool) on release.
+- `SdkVersion.cs` (`internal static class SdkVersion { public const string Current = "x.y.z"; }`) in the package directory — listed in the package's `.shiprc` (`"SdkVersion.cs": []`), so ship rewrites it together with `.version`. This is the version reported in telemetry (the `auth0Client` parameter built in `Auth0ClientBase`). Never hand-edit it.
+- `<version>` in `nuget/Auth0.OidcClient.<Name>.nuspec` — edited by hand in the release PR, together with the release notes.
+
+The csproj `<Version>`/`<AssemblyVersion>` is not a version source and is not used for telemetry. `VersionSyncTests` in `test/Auth0.OidcClient.Core.UnitTests` fails CI if `.version`, `SdkVersion.cs`, the nuspec version or the `.shiprc` wiring disagree.
+
+Related gotchas:
+
+- When a platform package passes `SdkVersion.Current` to the `Auth0ClientBase(options, platformName, platformVersion)` constructor, its nuspec `Auth0.OidcClient.Core` dependency must be raised by hand (in that package's release PR) to the first Core release that contains that overload; an older Core throws `MissingMethodException`. Release Core before or together with the platform packages. The older 2-argument constructor remains and reports Core's version.
+- `Auth0.OidcClient.Android` and `Auth0.OidcClient.AndroidX` share `Auth0Client.cs` (AndroidX links Android's file) but each has its own `SdkVersion.cs`. AndroidX must never link Android's `SdkVersion.cs`.
 
 ## 4. `Auth0.OidcClient.Android` is deprecated
 

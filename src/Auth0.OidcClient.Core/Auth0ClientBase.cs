@@ -40,11 +40,26 @@ namespace Auth0.OidcClient
         /// </summary>
         /// <param name="options"><see cref="Auth0ClientOptions"/> specifying the configuration options for this client.</param>
         /// <param name="platformName">Platform name that forms part of the user-agent when communicating with Auth0 servers.</param>
+        /// <remarks>
+        /// The version reported in telemetry is the version of Auth0.OidcClient.Core itself.
+        /// Platform packages should use <see cref="Auth0ClientBase(Auth0ClientOptions, string, string)"/> to report their own version.
+        /// </remarks>
         protected Auth0ClientBase(Auth0ClientOptions options, string platformName)
+            : this(options, platformName, SdkVersion.Current)
+        {
+        }
+
+        /// <summary>
+        /// Create a new instance of <see cref="Auth0ClientBase"/>.
+        /// </summary>
+        /// <param name="options"><see cref="Auth0ClientOptions"/> specifying the configuration options for this client.</param>
+        /// <param name="platformName">Platform name that forms part of the user-agent when communicating with Auth0 servers.</param>
+        /// <param name="platformVersion">Version of the platform package that is reported in telemetry. Falls back to the version of Auth0.OidcClient.Core when null, empty or whitespace.</param>
+        protected Auth0ClientBase(Auth0ClientOptions options, string platformName, string platformVersion)
         {
             _options = options;
             _idTokenRequirements = new IdTokenRequirements($"https://{_options.Domain}/", _options.ClientId, options.Leeway, options.MaxAge);
-            _userAgent = CreateAgentString(platformName);
+            _userAgent = CreateAgentString(platformName, platformVersion);
             _idTokenValidator = new IdTokenValidator(options.BackchannelHandler);
         }
 
@@ -190,10 +205,10 @@ namespace Auth0.OidcClient
             return dictionary;
         }
 
-        private string CreateAgentString(string platformName)
+        private string CreateAgentString(string platformName, string platformVersion)
         {
-            var sdkVersion = typeof(Auth0ClientBase).GetTypeInfo().Assembly.GetName().Version;
-            var agentJson = $"{{\"name\":\"oidc-net\",\"version\":\"{sdkVersion.Major}.{sdkVersion.Minor}.{sdkVersion.Build}\",\"env\":{{\"platform\":\"{platformName}\"}}}}";
+            var version = string.IsNullOrWhiteSpace(platformVersion) ? SdkVersion.Current : platformVersion;
+            var agentJson = $"{{\"name\":\"oidc-net\",\"version\":\"{version}\",\"env\":{{\"platform\":\"{platformName}\"}}}}";
             return Convert.ToBase64String(Encoding.UTF8.GetBytes(agentJson));
         }
 
