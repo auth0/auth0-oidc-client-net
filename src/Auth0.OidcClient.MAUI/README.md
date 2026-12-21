@@ -1,6 +1,6 @@
 # Auth0.OidcClient.MAUI
 
-Integrate Auth0 in a MAUI application targetting iOS, macOS or Android by using the `Auth0.OIdcClient.MAUI` SDK.
+Integrate Auth0 in a MAUI application targeting iOS, macOS or Android by using the `Auth0.OIdcClient.MAUI` SDK.
 
 ## Install the SDK
 
@@ -79,7 +79,7 @@ In order to add login, you can call `LoginAsync` on the Auth0Client instance.
 var loginResult = await client.LoginAsync();
 ```
 
-The returned LoginResult indicates whether or not the request was succesful through the `IsError` property. Incase it was succesful, you can retrieve the user using the `LoginResult.User` property.
+The returned LoginResult indicates whether or not the request was successful through the `IsError` property. In case it was successful, you can retrieve the user using the `LoginResult.User` property.
 
 ```cs
 if (loginResult.IsError == false)

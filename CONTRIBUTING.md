@@ -4,7 +4,7 @@ We provide and maintain SDKs for the benefit of our developer community. Feedbac
 
 When contributing to this SDK, please:
 
-- Maintain the existing minumum .NET framework/core support.
+- Maintain the existing minimum .NET framework/core support.
 - Keep PRs focused and change the minimum number of lines to achieve your goal.
 - Do not introduce breaking changes without prior discussion and approval.
 
